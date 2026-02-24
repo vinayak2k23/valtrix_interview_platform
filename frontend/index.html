@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Platform | Code with AI Assistance</title>
+    <meta name="description"
+        content="LeetCode-style coding interview platform powered by AI. Practice coding problems with intelligent feedback and evaluation.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Monaco Editor -->
+    <link rel="stylesheet" data-name="vs/editor/editor.main"
+        href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/editor/editor.main.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">⚡ AI Interview</div>
+
+        <div class="header-controls">
+            <select id="difficulty-select">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <select id="topic-select">
+                <option value="Arrays">Arrays</option>
+                <option value="Strings">Strings</option>
+                <option value="Linked Lists">Linked Lists</option>
+                <option value="Trees">Trees</option>
+                <option value="Graphs">Graphs</option>
+                <option value="Dynamic Programming">Dynamic Programming</option>
+                <option value="Sorting & Searching">Sorting & Searching</option>
+                <option value="Hash Tables">Hash Tables</option>
+                <option value="Stacks & Queues">Stacks & Queues</option>
+                <option value="Recursion">Recursion</option>
+            </select>
+
+            <button class="btn btn-primary" id="generate-btn">
+                Generate Question
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="split-pane">
+            <!-- Question Panel -->
+            <div class="question-panel">
+                <div class="question-header">
+                    <h1 class="question-title" id="question-title">
+                        <span>Welcome to AI Interview Platform</span>
+                    </h1>
+                    <div id="question-badges"></div>
+                </div>
+
+                <div class="question-content" id="question-content">
+                    <div class="section">
+                        <p class="section-content">
+                            Click "Generate Question" to start your coding interview practice session.
+                            The AI will create a unique coding problem for you to solve.
+                        </p>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Features:</h3>
+                        <ul class="constraints-list">
+                            <li>AI-generated coding questions tailored to your chosen difficulty and topic</li>
+                            <li>Professional code editor with syntax highlighting</li>
+                            <li>Intelligent AI evaluation and feedback on your solutions</li>
+                            <li>Detailed test case results and scoring</li>
+                            <li>Suggestions for code improvements</li>
+                            <li>🛡️ Live proctoring — camera monitoring &amp; tab-switch detection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor Panel -->
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <div class="language-selector">
+                        <label for="language-select">Language:</label>
+                        <select id="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button class="btn btn-secondary" id="reset-code-btn">
+                            Reset Code
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-container">
+                    <div id="code-editor"></div>
+                </div>
+
+                <div class="editor-actions">
+                    <div>
+                        <span id="status-message" class="section-content"></span>
+                    </div>
+                    <button class="btn btn-primary" id="submit-btn" disabled>
+                        Submit Solution
+                    </button>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel" id="results-panel">
+                    <div class="results-header">
+                        <span>Evaluation Results</span>
+                        <button class="btn btn-secondary btn-sm" id="close-results-btn">✕</button>
+                    </div>
+                    <div class="results-content" id="results-content">
+                        <!-- Results will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p id="loading-message">Generating question...</p>
+    </div>
+
+    <!-- Face API — must load BEFORE proctor.js (no defer) -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="editor.js"></script>
+    <script src="proctor.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
